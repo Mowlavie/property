@@ -1,0 +1,47 @@
+// This is your Prisma schema file
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Property {
+  id          String   @id @default(uuid())
+  address     String
+  city        String
+  state       String
+  zipCode     String
+  unitCount   Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  amenities  Amenity[]
+  tenantProfile TenantProfile?
+}
+
+model Amenity {
+  id          String   @id @default(uuid())
+  name        String
+  description String
+  cost        Float
+  propertyId  String
+  property    Property @relation(fields: [propertyId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model TenantProfile {
+  id              String   @id @default(uuid())
+  propertyId      String   @unique
+  property        Property @relation(fields: [propertyId], references: [id])
+  ageRange        String
+  incomeRange     String
+  familySize      Int
+  preferredAmenities String[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

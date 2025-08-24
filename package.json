@@ -1,0 +1,39 @@
+{
+  "name": "property-analyzer",
+  "version": "1.0.0",
+  "description": "A web application for analyzing multifamily properties and suggesting ideal tenant profiles and amenities",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter @property-analyzer/web dev",
+    "dev:api": "pnpm --filter @property-analyzer/api dev",
+    "build": "turbo run build",
+    "dev": "concurrently \"pnpm dev:api\" \"pnpm dev:web\"",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+  },
+  "keywords": [
+    "real-estate",
+    "property-management",
+    "react",
+    "trpc",
+    "postgresql"
+  ],
+  "author": "",
+  "license": "MIT",
+  "packageManager": "pnpm@10.14.0",
+  "devDependencies": {
+    "@types/node": "^20.11.25",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "eslint-config-next": "14.1.0",
+    "prettier": "^3.1.1",
+    "turbo": "^1.12.5",
+    "typescript": "^5.3.3"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
